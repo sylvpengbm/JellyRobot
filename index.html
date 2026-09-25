@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f20">
+    <meta name="description" content="A tendon-driven robotic jellyfish combining constrained soft actuation with reinforcement learning for closed-loop depth control.">
+    <title>JellyRobot | A Tendon-Driven Robotic Jellyfish</title>
+    <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+    <link rel="stylesheet" href="static/css/style.css">
+    <script src="static/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <div class="container nav-inner">
+        <a class="wordmark" href="#content"><img src="static/images/favicon.svg" width="25" height="25" alt="">JellyRobot</a>
+        <div class="nav-links">
+          <a href="#overview-video">Overview video</a>
+          <a href="#design">Mechanical design</a>
+          <a href="#swimming">Swimming behaviours</a>
+          <a href="#control">Learning to regulate depth</a>
+          <a href="#results">Experimental evaluation</a>
+          <a href="#jellyfish-gallery">Biological inspiration</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="content">
+      <header class="publication-header container">
+        <p class="eyebrow">Soft robotics · Underwater locomotion</p>
+        <h1>A Tendon-Driven Robotic Jellyfish<br class="desktop-break"> with Constrained Soft Actuation and<br class="desktop-break"> <em>Depth Control via Reinforcement Learning</em></h1>
+        <div class="authors" aria-label="Authors">
+          <span>Jiarui Peng<sup>1,2</sup>,</span><span>Yutong Wu<sup>1,2</sup>,</span><span>Zelong Wang<sup>3</sup>,</span><span>Ping Deng<sup>3</sup>,</span><span>Xiaotian Zhang<sup>3</sup>,</span><span>Xian Chen<sup>3</sup>,</span><span>Kecheng Qin<sup>1,2,*</sup>,</span><span>Zhongyu Li<sup>1,2,*</sup></span>
+        </div>
+        <div class="affiliations" aria-label="Affiliations">
+          <span><sup>1</sup>Hong Kong Embodied AI Lab</span><span><sup>2</sup>The Chinese University of Hong Kong</span><span><sup>3</sup>The Hong Kong University of Science and Technology</span>
+        </div>
+        <p class="author-note"><sup>*</sup>Corresponding authors</p>
+        <div class="institution-logos header-logos" role="group" aria-label="Research institutions">
+          <img class="logo-hkclr" src="static/images/hkclr-logo.png" width="1649" height="209" alt="Hong Kong Centre for Logistics Robotics">
+          <div class="institution-row">
+            <img class="logo-hkeai" src="static/images/hkeai-logo.png" width="4500" height="1333" alt="Hong Kong Embodied AI Lab">
+            <img class="logo-cuhk" src="static/images/cuhk-emblem.png" width="1280" height="1013" alt="The Chinese University of Hong Kong">
+            <img class="logo-hkust" src="static/images/hkust-logo.png" width="1275" height="1961" alt="The Hong Kong University of Science and Technology">
+          </div>
+        </div>
+        <div class="publication-links" aria-label="Project resources">
+          <a class="pill paper-link" href="https://arxiv.org/abs/2609.29132">Paper <small>arXiv</small></a>
+          <a class="pill video-link" href="#overview-video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5Z"/></svg>Video</a>
+          <span class="pill disabled" aria-disabled="true">Code <small>Coming Soon</small></span>
+        </div>
+      </header>
+
+      <section class="container teaser" aria-label="Biological inspiration and robotic implementation">
+        <figure>
+          <a class="figure-link teaser-image" href="static/images/F1.jpg" aria-label="Enlarge biological inspiration and robotic implementation">
+            <img src="static/images/F1.jpg" width="1001" height="418" alt="A cross jelly (Mitrocoma cellularia) beside the tendon-driven robot, whose translucent silicone bell is supported by eight radial actuators.">
+            <span class="enlarge" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><span class="species-caption">Left: cross jelly (<i lang="la">Mitrocoma cellularia</i>). Right: JellyRobot.</span>Inspired by nature. Constrained by design. <strong>Controlled through learning.</strong></figcaption>
+        </figure>
+        <p class="teaser-summary">A compliant jellyfish robot that pairs predictable tendon-driven bending with a learned, cycle-level controller for underwater depth regulation.</p>
+        <dl class="highlights">
+          <div><dt>150°</dt><dd>Actuator bending range</dd></div>
+          <div><dt>8 actuators · 4 servos</dt><dd>One compliant swimming platform</dd></div>
+          <div><dt>Sim-to-real</dt><dd>Depth control without policy fine-tuning</dd></div>
+        </dl>
+      </section>
+
+      <section class="section container" id="overview-video" aria-labelledby="video-title">
+        <div class="section-intro"><p class="eyebrow">See it in motion</p><h2 id="video-title">Overview Video</h2></div>
+        <video id="main-video" controls playsinline preload="metadata" aria-label="Robotic jellyfish overview and experimental demonstrations">
+          <source src="static/videos/jelly-published-1080p.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="static/videos/jelly-published-1080p.mp4">Download the overview video</a>.
+        </video>
+        <div class="video-caption">
+          <p class="media-note">Swimming, manoeuvring, and learned depth regulation.</p>
+          <label class="video-quality" hidden>Quality <select id="video-quality" aria-label="Overview video quality"><option value="static/videos/jelly-published-1080p.mp4">1080p</option><option value="static/videos/jelly-published-720p.mp4">720p</option></select></label>
+        </div>
+      </section>
+
+      <section class="section muted-band" aria-labelledby="abstract-title">
+        <div class="container narrow">
+          <div class="section-intro"><p class="eyebrow">The idea</p><h2 id="abstract-title">Abstract</h2></div>
+          <div class="prose">
+            <p>Jellyfish-inspired robots offer a compliant and efficient approach to underwater locomotion, but achieving large deformation together with repeatable actuation and closed-loop control remains challenging. In this work, we present a tendon-driven robotic jellyfish with constrained soft actuation. Each actuator combines a flexible substrate with discrete constraints, enabling bending up to 150° with an approximately linear tendon displacement–bending relationship.</p>
+            <p>Eight actuators driven by four servos allow the robot to perform stable swimming, attitude adjustment, and self-righting. Based on the linear actuation, a reinforcement-learning controller is further developed, enabling closed-loop depth regulation in both simulation and physical experiments. These results show that mechanical constraints can improve the controllability of soft actuation while preserving compliant jellyfish-like motion, providing a route towards manoeuvrable and autonomous jellyfish robots.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="design" aria-labelledby="design-title">
+        <div class="section-intro"><p class="eyebrow">01 / Mechanical design</p><h2 id="design-title">Soft actuation. Predictable bending.</h2><p>A flexible TPU substrate provides elastic recovery. Discrete PLA constraints guide large, repeatable deformation.</p></div>
+        <div class="figure-grid">
+          <figure class="figure"><a class="figure-link" href="static/images/F2.jpg" aria-label="Enlarge robot architecture"><img src="static/images/F2.jpg" width="991" height="482" loading="lazy" alt="Robot architecture and a layered actuator: TPU substrate, PLA limiting ossicles, tendon, and membrane clips."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption><strong>Robot architecture.</strong> Four servomotors each drive a pair of neighbouring radial actuators beneath a compliant silicone bell.</figcaption></figure>
+          <figure class="figure"><a class="figure-link" href="static/images/F3.jpg" aria-label="Enlarge bending characterisation"><img src="static/images/F3.jpg" width="1020" height="584" loading="lazy" alt="Approximately linear total bending angle against tendon take-up, with measured configurations up to 150 degrees at 29.72 millimetres."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption><strong>Actuator characterisation.</strong> A tendon take-up of 29.72 mm produces approximately 150° of bending with a quasi-linear displacement–bending relationship.</figcaption></figure>
+        </div>
+        <details class="supporting-figure">
+          <summary>Tendon force characterisation <span>Air and water comparison</span></summary>
+          <figure class="figure"><a class="figure-link paper-matte" href="static/images/F4.jpg" aria-label="Enlarge tendon force measurements"><img src="static/images/F4.jpg" width="1047" height="364" loading="lazy" alt="Contraction and release force curves, showing peak tendon loads of 27.6 newtons in water and 24.5 newtons in air."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption>Contraction and recovery follow different force paths. Shading denotes one standard deviation; these measurements characterise tendon loading, not propulsive thrust.</figcaption></figure>
+        </details>
+      </section>
+
+      <section class="section muted-band" id="swimming" aria-labelledby="swimming-title">
+        <div class="container">
+          <div class="section-intro"><p class="eyebrow">02 / Swimming behaviours</p><h2 id="swimming-title">One bell. Multiple skills.</h2><p>Synchronous strokes generate ascent. Asymmetric amplitudes enable steering. Passive mechanical trim supports self-righting.</p></div>
+          <figure class="figure gait-figure"><a class="figure-link paper-matte" href="static/images/F5.jpg" aria-label="Enlarge prescribed swimming cycle"><img src="static/images/F5.jpg" width="1186" height="327" loading="lazy" alt="Four servo channels and a prescribed cycle progressing from relaxed through contraction, maximum bending, release, and recovery."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption>A prescribed contraction–recovery gait keeps the four channels in phase while allowing independent stroke amplitudes.</figcaption></figure>
+          <figure class="figure"><a class="figure-link paper-matte" href="static/images/F6.jpg" aria-label="Enlarge physical swimming experiments"><img src="static/images/F6.jpg" width="2353" height="1205" loading="lazy" alt="Tank experiments showing synchronous ascent, asymmetric steering, and recovery from inversion, alongside displacement and attitude measurements."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption><strong>Physical swimming experiments.</strong> Ascent, steering, and recovery from inversion under prescribed open-loop actuation. Self-righting occurs during continued pulsation without learned attitude control.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section container" id="control" aria-labelledby="control-title">
+        <div class="section-intro"><p class="eyebrow">03 / Learning to regulate depth</p><h2 id="control-title">One decision per swimming cycle.</h2><p>The PPO policy adjusts a single common stroke amplitude from depth error, vertical velocity, and the previous action.</p></div>
+        <figure class="figure"><a class="figure-link paper-matte" href="static/images/F7.jpg" aria-label="Enlarge reinforcement learning control pipeline"><img src="static/images/F7.jpg" width="7087" height="2307" loading="lazy" alt="Cycle-synchronous depth control pipeline: sensor feedback, policy, prescribed stroke, and robot, with simulation rollouts, reward, and PPO updates used only during training."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption><strong>Train in simulation. Deploy the actor on the robot.</strong> The selected amplitude is held for the complete stroke. The observation interface, action mapping, and low-level timing are preserved during physical deployment.</figcaption></figure>
+        <div class="method-notes"><div><span class="step">01</span><h3>Sense</h3><p>Estimate the vertical state from depth and inertial feedback.</p></div><div><span class="step">02</span><h3>Adjust</h3><p>Select a shared amplitude for all four actuation channels.</p></div><div><span class="step">03</span><h3>Swim</h3><p>Complete the prescribed stroke, then evaluate the policy again.</p></div></div>
+      </section>
+
+      <section class="section muted-band" id="results" aria-labelledby="results-title">
+        <div class="container">
+          <div class="section-intro"><p class="eyebrow">04 / Experimental evaluation</p><h2 id="results-title">From simulation to the water.</h2><p>Learned amplitude adjustment improves simulated depth tracking and transfers directly to the physical robot.</p></div>
+          <dl class="highlights results-highlights">
+            <div><dt>8.31 → 2.83 <small>cm</small></dt><dd>Aggregate simulated depth RMSE<br>Fixed amplitude → PPO</dd></div>
+            <div><dt>≈66<small>%</small></dt><dd>Reduction in depth RMSE<br>Across 16 simulated initial conditions</dd></div>
+            <div><dt>5.3 <small>cm</small></dt><dd>Physical depth RMSE<br>Representative deployment trial</dd></div>
+          </dl>
+          <figure class="figure result-figure"><a class="figure-link paper-matte" href="static/images/F8.jpg" aria-label="Enlarge simulation and physical depth-control results"><img src="static/images/F8.jpg" width="996" height="494" loading="lazy" alt="Simulated and physical swimming sequences with depth traces. The illustrated episodes have RMSEs of 2.52 centimetres in simulation and 5.3 centimetres on the robot."><span class="enlarge" aria-hidden="true">↗</span></a><figcaption><strong>Representative closed-loop depth regulation.</strong> The figure’s annotated RMSEs describe the illustrated trajectories, rather than multi-trial aggregates. Physical deployment uses the trained policy without additional policy training or fine-tuning.</figcaption></figure>
+          <p class="result-note">Physical tests used a glass tank with slack external connections for power and communication. Passive mechanical trim remains the principal attitude-restoring mechanism.</p>
+        </div>
+      </section>
+
+      <section class="section container narrow acknowledgements" aria-labelledby="ack-title">
+        <h2 id="ack-title">Acknowledgements</h2>
+        <p>This work was in part supported by The Chinese University of Hong Kong, the InnoHK initiative of the Innovation and Technology Commission of the Hong Kong Special Administrative Region Government via the Hong Kong Centre for Logistics Robotics, The Hong Kong University of Science and Technology, and the National Natural Science Foundation of China.</p>
+      </section>
+      <section class="section gallery-section" id="jellyfish-gallery" aria-labelledby="gallery-title">
+        <div class="container narrow">
+          <div class="section-intro"><p class="eyebrow">Biological inspiration</p><h2 id="gallery-title">A glimpse beneath the surface.</h2><p>The living forms behind the robotic jellyfish.</p></div>
+          <div class="jellyfish-gallery" role="region" aria-roledescription="carousel" aria-label="Jellyfish films">
+            <div class="gallery-track" tabindex="0" aria-label="Jellyfish videos; scroll horizontally to explore">
+              <figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Cross jelly">
+                <video controls muted loop playsinline preload="none" aria-label="Cross jelly swimming"><source src="static/videos/cross-jelly-1080p.mp4" type="video/mp4"><a href="static/videos/cross-jelly-1080p.mp4">Watch the cross jelly</a></video>
+                <figcaption><span>Cross jelly</span><i lang="la">Mitrocoma cellularia</i></figcaption>
+              </figure>
+              <figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Moon jelly">
+                <video controls muted loop playsinline preload="none" aria-label="Moon jelly swimming"><source src="static/videos/moon-jelly-1080p.mp4" type="video/mp4"><a href="static/videos/moon-jelly-1080p.mp4">Watch the moon jelly</a></video>
+                <figcaption><span>Moon jelly</span><i lang="la">Aurelia aurita</i></figcaption>
+              </figure>
+              <figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Juvenile moon jelly">
+                <video controls muted loop playsinline preload="none" aria-label="Juvenile moon jelly swimming"><source src="static/videos/juvenile-moon-jelly-1080p.mp4" type="video/mp4"><a href="static/videos/juvenile-moon-jelly-1080p.mp4">Watch the juvenile moon jelly</a></video>
+                <figcaption><span>Juvenile moon jelly</span><i lang="la">Aurelia aurita</i></figcaption>
+              </figure>
+              <figure class="gallery-slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Purple-striped jelly">
+                <video controls muted loop playsinline preload="none" aria-label="Purple-striped jelly swimming"><source src="static/videos/purple-striped-jelly-1080p.mp4" type="video/mp4"><a href="static/videos/purple-striped-jelly-1080p.mp4">Watch the purple-striped jelly</a></video>
+                <figcaption><span>Purple-striped jelly</span><i lang="la">Chrysaora colorata</i></figcaption>
+              </figure>
+            </div>
+            <p class="gallery-credit">Jellyfish footage courtesy of Prof Xian Chen.</p>
+            <div class="gallery-controls" hidden>
+              <button class="gallery-toggle" type="button">Pause slideshow</button>
+              <div class="gallery-dots" aria-label="Choose a jellyfish film">
+                <button type="button" aria-label="Show cross jelly" aria-current="true"></button>
+                <button type="button" aria-label="Show moon jelly"></button>
+                <button type="button" aria-label="Show juvenile moon jelly"></button>
+                <button type="button" aria-label="Show purple-striped jelly"></button>
+              </div>
+              <div class="gallery-arrows"><button class="gallery-previous" type="button" aria-label="Previous jellyfish film">←</button><button class="gallery-next" type="button" aria-label="Next jellyfish film">→</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="institution-logos bottom-logos container" role="group" aria-label="Research institutions">
+        <img class="logo-hkclr" src="static/images/hkclr-logo.png" width="1649" height="209" loading="lazy" alt="Hong Kong Centre for Logistics Robotics">
+        <img class="logo-hkeai" src="static/images/hkeai-logo.png" width="4500" height="1333" loading="lazy" alt="Hong Kong Embodied AI Lab">
+        <img class="logo-cuhk" src="static/images/cuhk-emblem.png" width="1280" height="1013" loading="lazy" alt="The Chinese University of Hong Kong">
+        <img class="logo-hkust" src="static/images/hkust-logo.png" width="1275" height="1961" loading="lazy" alt="The Hong Kong University of Science and Technology">
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><p>JellyRobot · 2026</p><a href="#content">Back to top ↑</a></div></footer>
+
+    <dialog class="image-viewer" aria-label="Expanded research figure">
+      <button class="close-viewer" type="button" aria-label="Close expanded figure">Close <span aria-hidden="true">×</span></button>
+      <img alt="">
+      <p>Scroll to inspect · Press Escape to close</p>
+    </dialog>
+  </body>
+</html>
